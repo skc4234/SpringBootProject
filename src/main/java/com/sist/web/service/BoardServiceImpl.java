@@ -7,7 +7,7 @@ import com.sist.web.entity.*;
 import com.sist.web.repository.*;
 
 import lombok.RequiredArgsConstructor;
-
+import com.sist.web.vo.*;
 @Service
 @RequiredArgsConstructor
 public class BoardServiceImpl implements BoardService {
@@ -20,7 +20,7 @@ public class BoardServiceImpl implements BoardService {
 	}
 
 	@Override
-	public List<BoardEntity> boardListData(int start) {
+	public List<BoardDTO> boardListData(int start) {
 		// TODO Auto-generated method stub
 		return dao.boardListData(start);
 	}

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import com.sist.web.entity.*;
-
+import com.sist.web.vo.*;
 /*
  *   JPA 단점 : JOIN이 어렵다
  *             SubQuery를 지원하지 않는다
@@ -29,10 +29,10 @@ public interface BoardRepository extends JpaRepository<BoardEntity, Integer>{
 	 *  - findByNameContains(String a) => WHERE name LIKE '%a%'
 	 */
 	// 직접 SQL 문장 생성
-	@Query(value = "SELECT * FROM board ORDER BY no DESC "
+	@Query(value = "SELECT no,subject,name,TO_CHAR(regdate,'yyyy-MM-dd') as dbday,hit FROM jpaboard ORDER BY no DESC "
 			+ "OFFSET :start ROWS FETCH NEXT 10 ROWS ONLY",
-			nativeQuery = true) // SQL을 JPQL로 변경없잉 수행
-	public List<BoardEntity> boardListData(@Param("start") Integer start);
+			nativeQuery = true) // SQL을 JPQL로 변경없이 수행
+	public List<BoardDTO> boardListData(@Param("start") Integer start);
 	
 	// save: update,insert
 	// delete

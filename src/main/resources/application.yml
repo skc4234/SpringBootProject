@@ -19,7 +19,7 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.OracleDialect
-        format-sql: true
+        format_sql: true
         user-sql-comments: true
 mybatis:
   type-aliases-package: com.sist.web.vo
